@@ -1,6 +1,6 @@
 # Role-Based Dashboard Application
 
-A web-based dashboard application developed as part of a technical test.
+A web-based dashboard application developed as part of a Junior Developer technical test.
 
 The application provides user authentication, role-based access control (RBAC), office-level data restrictions, dashboard visualization, component library access, and user management.
 
@@ -9,7 +9,7 @@ The application provides user authentication, role-based access control (RBAC), 
 - User authentication and logout.
 - Secure password hashing using Argon2.
 - Dashboard with charts and transaction tables.
-- Role-based access control (RBAC).
+- Role-Based Access Control (RBAC).
 - Office-level data restrictions using PostgreSQL Row-Level Security (RLS).
 - Component Library.
 - User Management with add, edit, delete, and permission assignment.
@@ -37,19 +37,18 @@ The application provides user authentication, role-based access control (RBAC), 
 ## Project Structure
 
 ```text
-alexa-dashboard/
+dashboard-application/
 ├── backend-am/
 │   ├── database/
 │   │   ├── schema.sql
-│   │   └── seedDashboard.sql
+│   │   └── seed.sql
 │   ├── src/
 │   │   ├── api/
 │   │   ├── config/
 │   │   ├── controllers/
 │   │   ├── middleware/
 │   │   ├── routes/
-│   │   └── scripts/
-│   │       └── seedUsers.js
+│   │   └── ...
 │   ├── .env.example
 │   ├── .gitignore
 │   ├── package.json
@@ -58,17 +57,7 @@ alexa-dashboard/
 ├── frontend-am/
 │   ├── public/
 │   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── App.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
 │   ├── .gitignore
-│   ├── eslint.config.js
-│   ├── index.html
 │   ├── package.json
 │   ├── pnpm-lock.yaml
 │   └── vite.config.js
@@ -89,31 +78,56 @@ alexa-dashboard/
 ### 1. Clone the Repository
 
 ```bash
-git clone REPOSITORY_URL
-cd alexa-dashboard
+git clone https://github.com/adeanumainah/dashboard-application.git
+cd dashboard-application
 ```
 
 ### 2. Database Setup
 
-1. Create a PostgreSQL database named `alexa_test_db`.
-2. Execute `backend-am/database/schema.sql` using a PostgreSQL admin account.
-3. Configure the database role and password according to the backend environment configuration.
-4. Copy `backend-am/.env.example` to `backend-am/.env` and update the configuration values.
-5. Install backend dependencies and run the user seeding script:
+Create a new PostgreSQL database named `alexa_test_db`.
 
-```bash
-cd backend-am
-pnpm install
-node src/scripts/seedUsers.js
+Using a PostgreSQL administrator account, execute the following files in order:
+
+1. `backend-am/database/schema.sql` — creates the application role, tables, indexes, database privileges, and Row-Level Security policy.
+2. Set the password for the application database role:
+
+```sql
+ALTER ROLE alexa_app WITH PASSWORD 'your_database_password';
 ```
 
-6. Execute `database/seedDashboard.sql` to insert the dashboard sample data.
+Use the same password configured in the backend `.env` file.
 
-**Note:** The SQL schema and seed scripts are intended for a fresh database setup.
+3. Execute `backend-am/database/seed.sql` — inserts the initial data, including:
+   - 2 offices (Jakarta and Surabaya).
+   - 4 access permissions.
+   - 4 dummy user accounts.
+   - User-permission assignments.
+   - User-office assignments.
+   - 6 dashboard sample records.
 
-### 3. Run the Backend
+**Important:** Run `schema.sql` and `seed.sql` using a PostgreSQL administrator account. The SQL files are intended for a fresh database setup.
 
-Inside the `backend-am` directory:
+**Note:** The `src/scripts/seedUsers.js` file is provided as an alternative JavaScript-based user seeding script. It is not required for the standard database setup because all initial users, permissions, and office assignments are already included in `database/seed.sql`. Do not run this script when following the standard setup instructions.
+
+### 3. Backend Configuration
+
+Open the `backend-am` directory.
+
+Copy `.env.example` to `.env` and configure the database credentials and JWT secret.
+
+Example:
+
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=alexa_test_db
+DB_USER=alexa_app
+DB_PASSWORD=your_database_password
+JWT_SECRET=your_jwt_secret
+SERVER_PORT=5000
+```
+
+Install dependencies and start the backend:
 
 ```bash
 pnpm install
@@ -122,9 +136,11 @@ pnpm dev
 
 Backend URL: `http://localhost:5000`
 
-### 4. Run the Frontend
+### 4. Frontend Setup
 
-Open another terminal inside the `frontend-am` directory:
+Open another terminal in the `frontend-am` directory.
+
+Install dependencies and start the frontend:
 
 ```bash
 pnpm install
@@ -208,7 +224,9 @@ Testing includes:
 - Office-level data restrictions.
 - User creation, update, and deletion.
 - Backend API authorization.
+- Database initialization using `schema.sql` and `seed.sql` on a fresh database.
 
 ---
 
 Developed as part of a Junior Developer technical test.
+

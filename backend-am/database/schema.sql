@@ -26,6 +26,10 @@ $$;
 
 GRANT CONNECT ON DATABASE alexa_test_db TO alexa_app;
 
+-- Atur password role sesuai DB_PASSWORD di file .env
+-- Jalankan perintah berikut secara terpisah:
+-- ALTER ROLE alexa_app WITH PASSWORD 'your_database_password';
+
 -- 2. CREATE TABLES
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
